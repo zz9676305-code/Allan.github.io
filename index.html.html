@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>萌学园 · 魔法人格测试 | 16型MBTI × 萌学园</title>
+    <style>
+        :root {
+            --bg-deep: #0a0a1a;
+            --bg-mid: #111133;
+            --purple: #7b3fa3;
+            --purple-light: #a855f7;
+            --gold: #d4a843;
+            --gold-light: #f0d078;
+            --blue-magic: #4a6cf7;
+            --text-light: #e8e0f0;
+            --text-muted: #b8a9c8;
+            --card-bg: rgba(20, 15, 40, 0.75);
+            --card-border: rgba(180, 150, 220, 0.35);
+            --glow-purple: 0 0 30px rgba(160, 80, 240, 0.5);
+            --glow-gold: 0 0 30px rgba(220, 170, 70, 0.5);
+            --font-magic: 'Georgia', 'Noto Serif SC', 'STSong', serif;
+            --font-body: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: var(--font-body);
+            background: var(--bg-deep);
+            color: var(--text-light);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* 星空背景 */
+        .stars-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .star {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle var(--dur) ease-in-out infinite;
+            animation-delay: var(--delay);
+            opacity: 0;
+        }
+        @keyframes twinkle {
+            0%,
+            100% {
+                opacity: 0.2;
+                transform: scale(0.8);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.6);
+            }
+        }
+
+        /* 魔法粒子 */
+        .magic-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--gold-light);
+            box-shadow: 0 0 12px var(--gold-light), 0 0 24px rgba(240, 200, 120, 0.6);
+            animation: floatUp var(--dur2) linear infinite;
+            animation-delay: var(--delay2);
+            opacity: 0;
+        }
+        @keyframes floatUp {
+            0% {
+                opacity: 0;
+                transform: translateY(0) translateX(0) scale(0.3);
+            }
+            15% {
+                opacity: 0.9;
+            }
+            70% {
+                opacity: 0.4;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-110vh) translateX(var(--drift)) scale(1.2);
+            }
+        }
+
+        /* 魔法阵装饰 */
+        .magic-circle-decor {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            border: 2px solid rgba(180, 140, 220, 0.25);
+            border-radius: 50%;
+            animation: rotateMagic 40s linear infinite;
+        }
+        .magic-circle-decor::before {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: 50%;
+            width: 8px;
+            height: 8px;
+            background: var(--gold-light);
+            border-radius: 50%;
+            box-shadow: 0 0 16px var(--gold-light);
+            transform: translateX(-50%);
+        }
+        @keyframes rotateMagic {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .main-container {
+            position: relative;
+            z-index: 1;
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 30px 20px 60px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1.5px solid var(--card-border);
+            border-radius: 28px;
+            padding: 38px 30px;
+            width: 100%;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at center, rgba(160, 100, 240, 0.05) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .hero-icon {
+            width: 110px;
+            height: 110px;
+            margin: 0 auto 24px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #f0d078, #b8803a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 52px;
+            box-shadow: var(--glow-gold), 0 0 60px rgba(200, 150, 50, 0.5);
+            animation: pulseGlow 3s ease-in-out infinite;
+        }
+        @keyframes pulseGlow {
+            0%,
+            100% {
+                box-shadow: var(--glow-gold), 0 0 60px rgba(200, 150, 50, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 50px rgba(240, 200, 100, 0.9), 0 0 100px rgba(200, 150, 50, 0.7);
+            }
+        }
+        .hero-icon .inner-star {
+            animation: spinStar 8s linear infinite;
+        }
+        @keyframes spinStar {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        .title-main {
+            font-family: var(--font-magic);
+            font-size: 2.5em;
+            text-align: center;
+            background: linear-gradient(180deg, #f8e8a0 0%, #d4a843 40%, #a07030 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: bold;
+            letter-spacing: 4px;
+            margin-bottom: 8px;
+            filter: drop-shadow(0 0 18px rgba(220, 170, 70, 0.5));
+        }
+        .subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.95em;
+            letter-spacing: 2px;
+            margin-bottom: 28px;
+            font-family: var(--font-magic);
+        }
+        .divider-ornament {
+            text-align: center;
+            margin: 16px 0;
+            letter-spacing: 10px;
+            color: var(--gold);
+            font-size: 1.2em;
+            opacity: 0.7;
+        }
+        .intro-text {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9em;
+            line-height: 1.8;
+            margin-bottom: 32px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 14px 42px;
+            border-radius: 50px;
+            font-size: 1.05em;
+            font-weight: bold;
+            letter-spacing: 2px;
+            cursor: pointer;
+            border: none;
+            transition: all 0.35s ease;
+            font-family: var(--font-magic);
+            text-decoration: none;
+            color: #fff;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #7b3fa3 0%, #5a2080 50%, #3d1058 100%);
+            box-shadow: 0 8px 30px rgba(120, 50, 180, 0.5);
+            border: 2px solid rgba(200, 160, 240, 0.4);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 40px rgba(150, 70, 220, 0.7);
+            border-color: rgba(220, 190, 255, 0.7);
+        }
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--gold);
+            color: var(--gold-light);
+            box-shadow: 0 4px 20px rgba(200, 150, 50, 0.2);
+        }
+        .btn-secondary:hover {
+            background: rgba(200, 150, 50, 0.12);
+            box-shadow: 0 8px 30px rgba(200, 150, 50, 0.45);
+            transform: translateY(-2px);
+        }
+        .btn-row {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 8px;
+        }
+
+        .progress-bar-wrap {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #7b3fa3, #a855f7, #d4a843);
+            background-size: 200% 100%;
+            animation: shimmer 2s ease-in-out infinite;
+            transition: width 0.5s ease;
+        }
+        @keyframes shimmer {
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+        .question-counter {
+            text-align: center;
+            font-size: 0.85em;
+            color: var(--text-muted);
+            letter-spacing: 3px;
+            margin-bottom: 14px;
+            font-family: var(--font-magic);
+        }
+        .question-text {
+            font-family: var(--font-magic);
+            font-size: 1.25em;
+            text-align: center;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            color: #f0e8f8;
+            letter-spacing: 1px;
+            font-weight: bold;
+        }
+        .options-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .option-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 15px 20px;
+            border-radius: 16px;
+            cursor: pointer;
+            border: 1.5px solid rgba(180, 150, 220, 0.25);
+            background: rgba(30, 20, 50, 0.55);
+            transition: all 0.3s ease;
+            font-size: 0.95em;
+            line-height: 1.5;
+            color: #d8cde8;
+        }
+        .option-item:hover {
+            background: rgba(60, 30, 90, 0.6);
+            border-color: rgba(200, 160, 240, 0.6);
+            transform: translateX(4px);
+            box-shadow: 0 6px 24px rgba(100, 40, 180, 0.3);
+            color: #fff;
+        }
+        .option-letter {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1em;
+            background: rgba(160, 120, 200, 0.2);
+            border: 2px solid rgba(180, 140, 220, 0.5);
+            color: var(--purple-light);
+            transition: all 0.3s ease;
+        }
+        .option-item:hover .option-letter {
+            background: rgba(160, 100, 220, 0.4);
+            border-color: var(--purple-light);
+            color: #fff;
+            box-shadow: 0 0 16px rgba(160, 80, 240, 0.6);
+        }
+        .option-item.selected {
+            background: rgba(80, 40, 120, 0.7);
+            border-color: rgba(240, 200, 120, 0.9);
+            box-shadow: 0 0 24px rgba(200, 150, 50, 0.5);
+            color: #fff;
+        }
+        .option-item.selected .option-letter {
+            background: rgba(220, 170, 70, 0.5);
+            border-color: #f0d078;
+            box-shadow: 0 0 18px rgba(240, 200, 100, 0.7);
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 22px;
+            border-radius: 30px;
+            font-size: 0.9em;
+            letter-spacing: 1px;
+            cursor: pointer;
+            border: 1.5px solid rgba(180, 150, 220, 0.4);
+            background: rgba(30, 20, 50, 0.6);
+            color: var(--text-muted);
+            transition: all 0.3s ease;
+            font-family: var(--font-magic);
+            margin-bottom: 20px;
+        }
+        .back-btn:hover {
+            background: rgba(60, 30, 90, 0.6);
+            border-color: rgba(200, 160, 240, 0.6);
+            color: #fff;
+            box-shadow: 0 4px 20px rgba(100, 40, 180, 0.3);
+        }
+
+        .result-card {
+            text-align: center;
+        }
+        .result-avatar {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 64px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            animation: floatAvatar 4s ease-in-out infinite;
+            background-size: cover;
+        }
+        @keyframes floatAvatar {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-14px);
+            }
+        }
+        .result-name {
+            font-family: var(--font-magic);
+            font-size: 2.2em;
+            letter-spacing: 3px;
+            margin-bottom: 4px;
+            font-weight: bold;
+        }
+        .result-title {
+            font-size: 0.95em;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+        .result-mbti-badge {
+            display: inline-block;
+            padding: 8px 24px;
+            border-radius: 30px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            font-size: 1em;
+            margin: 12px 0 18px;
+            border: 2px solid;
+            background: rgba(0, 0, 0, 0.3);
+        }
+        .result-desc {
+            text-align: left;
+            line-height: 1.8;
+            font-size: 0.9em;
+            color: #ccc0d8;
+            margin: 18px 0;
+            padding: 18px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .result-desc strong {
+            color: var(--gold-light);
+        }
+        .trait-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin: 14px 0;
+        }
+        .trait-tag {
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            letter-spacing: 1px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+            color: #d8cde8;
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                padding: 24px 18px;
+                border-radius: 18px;
+            }
+            .title-main {
+                font-size: 1.8em;
+            }
+            .question-text {
+                font-size: 1.05em;
+            }
+            .option-item {
+                padding: 12px 14px;
+                font-size: 0.85em;
+                gap: 10px;
+            }
+            .result-avatar {
+                width: 110px;
+                height: 110px;
+                font-size: 48px;
+            }
+            .result-name {
+                font-size: 1.6em;
+            }
+            .btn {
+                padding: 12px 28px;
+                font-size: 0.95em;
+                letter-spacing: 1px;
+            }
+            .hero-icon {
+                width: 80px;
+                height: 80px;
+                font-size: 38px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars-container" id="starsContainer"></div>
+    <div class="magic-particles" id="magicParticles"></div>
+    <div class="magic-circle-decor" style="width:300px;height:300px;top:8%;left:-120px;animation-duration:50s;"></div>
+    <div class="magic-circle-decor" style="width:220px;height:220px;bottom:6%;right:-90px;animation-duration:35s;animation-direction:reverse;"></div>
+    <div class="magic-circle-decor" style="width:160px;height:160px;top:45%;right:-60px;animation-duration:28s;border-color:rgba(220,170,70,0.2);"></div>
+
+    <div class="main-container" id="mainContainer"></div>
+
+    <script>
+        (function() {
+            // 星空和粒子
+            const starsContainer = document.getElementById('starsContainer');
+            for (let i = 0; i < 140; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                const size = Math.random() * 3 + 1.2;
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.setProperty('--dur', (Math.random() * 3 + 2) + 's');
+                star.style.setProperty('--delay', (Math.random() * 5) + 's');
+                starsContainer.appendChild(star);
+            }
+            const magicParticles = document.getElementById('magicParticles');
+            for (let i = 0; i < 40; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.style.left = Math.random() * 100 + '%';
+                p.style.top = (Math.random() * 100 + 100) + '%';
+                p.style.setProperty('--dur2', (Math.random() * 10 + 12) + 's');
+                p.style.setProperty('--delay2', (Math.random() * 14) + 's');
+                p.style.setProperty('--drift', (Math.random() * 80 - 40) + 'px');
+                const sz = (Math.random() * 5 + 3) + 'px';
+                p.style.width = sz;
+                p.style.height = sz;
+                magicParticles.appendChild(p);
+            }
+
+            // 16型人格对应角色
+            const characterMapping = {
+                'ENTP': {
+                    name: '谜亚星',
+                    title: '智之星 · 辩论家',
+                    symbol: '⭐',
+                    color: '#b890f0',
+                    desc: '你就像<strong>谜亚星</strong>——萌学园的<strong>智之星</strong>，聪明绝顶、鬼点子层出不穷！你享受智力交锋，喜欢探索所有可能性，是团队中不可或缺的军师。面对暗黑大帝的阴谋，你总能灵活应变，用创意和逻辑化险为夷。好奇心是你最强的魔法。',
+                    traits: ['机智善辩', '创意无限', '逻辑缜密', '灵活应变', '爱探索'],
+                    magic: '智之魔法 · 星光启迪'
+                },
+                'INTP': {
+                    name: '欧趴',
+                    title: '十之星 · 逻辑学家',
+                    symbol: '✨',
+                    color: '#f0d078',
+                    desc: '你就像<strong>欧趴</strong>——萌学园的<strong>十之星</strong>，安静却拥有深邃的智慧。你喜欢独自钻研魔法原理，举一反三，虽然身体曾一度衰弱，但精神力量无比强大。你的理性和独立思考让你能看透事物的本质，是真正的“天才学者”。',
+                    traits: ['独立思考', '深度分析', '内敛理性', '求知欲强', '沉静坚定'],
+                    magic: '十之魔法 · 治愈与分析'
+                },
+                'ENTJ': {
+                    name: '乌克娜娜',
+                    title: '奈亚公主 · 指挥官',
+                    symbol: '⚔️',
+                    color: '#f07080',
+                    desc: '你就像<strong>乌克娜娜</strong>——萌学园的<strong>奈亚公主</strong>，天生的领袖！你勇敢果断，使命感极强，在危难时刻总能挺身而出，指挥若定。你注重效率和结果，带领团队对抗暗黑势力从不退缩。强大的领导力是你最耀眼的勋章。',
+                    traits: ['勇敢果断', '领导力', '目标导向', '保护欲强', '责任感'],
+                    magic: '奈亚之力 · 圣光之剑'
+                },
+                'INTJ': {
+                    name: '维多利亚',
+                    title: '魔法学老师 · 建筑师',
+                    symbol: '🔮',
+                    color: '#b0d8f0',
+                    desc: '你就像<strong>维多利亚</strong>——萌学园神秘的<strong>魔法学老师</strong>，冷静而富有战略眼光。你擅长修理魔法器具、研究巫术，总能在复杂局势中制定长远计划。你不轻易表露情感，但内心世界丰富而坚定，是幕后的智慧支柱。',
+                    traits: ['战略思维', '独立自主', '深谋远虑', '神秘冷静', '专业精通'],
+                    magic: '器具魔法 · 水晶结界'
+                },
+                'ENFJ': {
+                    name: '艾瑞克',
+                    title: '幻之星 · 主人公',
+                    symbol: '🌙',
+                    color: '#a0c4f0',
+                    desc: '你就像<strong>艾瑞克</strong>——萌学园的<strong>幻之星</strong>，正气凛然，充满感染力。你天生关心他人，善于凝聚团队，总能用真诚和温暖激发大家的斗志。你以守护萌学园为己任，是朋友们心中的精神支柱。',
+                    traits: ['感染力强', '关心他人', '团队凝聚', '理想主义', '无私奉献'],
+                    magic: '幻之魔法 · 银辉护盾'
+                },
+                'INFJ': {
+                    name: '潼恩',
+                    title: '月之星 · 提倡者',
+                    symbol: '🌌',
+                    color: '#c4a8e8',
+                    desc: '你就像<strong>潼恩</strong>——萌学园的<strong>月之星</strong>，温柔而深刻。你拥有敏锐的洞察力，能理解他人内心深处的感受，并用安静的方式给予支持。你坚信光明与善良，虽然不张扬，却是最温暖的守护之光。',
+                    traits: ['温柔坚定', '洞察力', '理想主义', '默默守护', '善解人意'],
+                    magic: '月之魔法 · 温柔辉光'
+                },
+                'ENFP': {
+                    name: '乌拉拉',
+                    title: '奈亚公主 · 竞选者',
+                    symbol: '🌸',
+                    color: '#ffb8d0',
+                    desc: '你就像<strong>乌拉拉</strong>——萌学园最可爱的<strong>奈亚公主</strong>，热情洋溢、充满想象力！你用快乐和乐观感染身边的每一个人，相信童话和魔法能战胜一切黑暗。你是团队的开心果，也是点燃希望的星星之火。',
+                    traits: ['活泼开朗', '想象力丰富', '热情自由', '真诚可爱', '感染力强'],
+                    magic: '欢乐魔法 · 阳光微笑'
+                },
+                'INFP': {
+                    name: '飘啊飘',
+                    title: '奇门遁甲传人 · 调停者',
+                    symbol: '🕊️',
+                    color: '#e8a0bf',
+                    desc: '你就像<strong>飘啊飘</strong>——身世神秘的<strong>奇门遁甲传人</strong>，外表阴沉却有一颗无比善良的心。你默默为伙伴收集情报，内心渴望友谊却又害怕受伤。你的敏感和同情心让你能体会他人的痛苦，并用自己的方式守护珍视的人。',
+                    traits: ['敏感细腻', '理想主义', '默默奉献', '善良热心', '内省深刻'],
+                    magic: '奇门遁甲 · 影之守护'
+                },
+                'ESTJ': {
+                    name: '帕滑落地',
+                    title: '代理校长 · 总经理',
+                    symbol: '📜',
+                    color: '#d4a843',
+                    desc: '你就像<strong>帕滑落地</strong>——萌学园严格的<strong>代理校长</strong>，重视规则和秩序，是校规的坚定执行者。你把萌学园当成自己的家，做事雷厉风行、条理分明。虽然有时显得严厉，但大家都知道你心里装着整个校园。',
+                    traits: ['管理力强', '规则意识', '执行果断', '责任心重', '公正严明'],
+                    magic: '行政魔法 · 校规之光'
+                },
+                'ISTJ': {
+                    name: '桂恭仔',
+                    title: '转学生 · 物流师',
+                    symbol: '🩺',
+                    color: '#8cc8a0',
+                    desc: '你就像<strong>桂恭仔</strong>——萌学园的<strong>转学生</strong>，务实可靠、医术高明。你做事踏实稳重，重视责任和承诺，总是默默完成自己的任务。你曾医好艾瑞克的伤，用行动证明了自己的价值，是值得信赖的伙伴。',
+                    traits: ['可靠务实', '责任感强', '严谨细致', '沉稳耐心', '医术精湛'],
+                    magic: '治愈魔法 · 坚韧之盾'
+                },
+                'ESFJ': {
+                    name: '小芙蝶',
+                    title: '蜜诺娃使者 · 执政官',
+                    symbol: '🦋',
+                    color: '#f8c0d0',
+                    desc: '你就像<strong>小芙蝶</strong>——萌学园的<strong>蜜诺娃使者</strong>，天性善良、乐于助人。你重视人际关系，总能细心照顾到每个人的需要，让周围充满温馨。你的热心和周到让团队更加紧密，是大家最温暖的依靠。',
+                    traits: ['热心周到', '社交达人', '温暖关怀', '乐于助人', '活泼细心'],
+                    magic: '蜜诺娃之力 · 花漾结界'
+                },
+                'ISFJ': {
+                    name: '坚尼',
+                    title: '前炎之星 · 守卫者',
+                    symbol: '🛡️',
+                    color: '#5a9e6f',
+                    desc: '你就像<strong>坚尼</strong>——萌学园忠诚的<strong>前炎之星</strong>，不善言辞但行动力十足。你用坚实的盾牌默默守护每一位伙伴，在危险面前从不退缩。你的可靠和无私奉献是萌学园最坚固的防线。',
+                    traits: ['忠诚可靠', '默默守护', '踏实稳重', '奉献精神', '外冷内热'],
+                    magic: '守护魔法 · 炎之盾'
+                },
+                'ESTP': {
+                    name: '焰王',
+                    title: '炎之星 · 企业家',
+                    symbol: '🔥',
+                    color: '#ff6b4a',
+                    desc: '你就像<strong>焰王</strong>——萌学园的<strong>炎之星</strong>，行动力超群、勇敢无畏。你习惯独来独往，但在关键时刻总能挺身而出，用火焰般的热情击败敌人。你活在当下，享受冒险，是团队中最锋利的剑。',
+                    traits: ['勇敢无畏', '行动力强', '冒险精神', '临危不惧', '独行侠'],
+                    magic: '炎之魔法 · 火焰咒'
+                },
+                'ISTP': {
+                    name: '大甜甜',
+                    title: '护理长 · 鉴赏家',
+                    symbol: '🧪',
+                    color: '#6b8cce',
+                    desc: '你就像<strong>大甜甜</strong>——萌学园的<strong>护理长</strong>，动手能力极强，总能用最实用的方法解决问题。你冷静沉着，考取了多个执照提升技能，在危机中总能迅速找到对策。你喜欢用实践检验真理，是团队中最可靠的实干家。',
+                    traits: ['动手能力强', '冷静分析', '实用主义', '临危不乱', '技能多样'],
+                    magic: '护理魔法 · 治愈喷雾'
+                },
+                'ESFP': {
+                    name: '蕊蕊',
+                    title: '萌学园学生 · 表演者',
+                    symbol: '🎀',
+                    color: '#ffb8d0',
+                    desc: '你就像<strong>蕊蕊</strong>——萌学园里活泼可爱的<strong>学生</strong>，喜欢热闹、热衷占卜和星座。你享受当下的快乐，总能把平凡的日子变得有趣。你的热情和真诚吸引着周围的人，是大家的开心果。',
+                    traits: ['活泼开朗', '享受生活', '感染力强', '热爱社交', '乐天派'],
+                    magic: '占卜魔法 · 星座之光'
+                },
+                'ISFP': {
+                    name: '蓝宝',
+                    title: '前十之星 · 探险家',
+                    symbol: '🌿',
+                    color: '#88c8a0',
+                    desc: '你就像<strong>蓝宝</strong>——萌学园温柔善良的<strong>前十之星</strong>，细腻敏感，热爱自然与魔法植物。你不善表达，却总是默默关心他人，用温柔的方式给予支持。你的审美和内心世界丰富而美丽，是安静却不可或缺的存在。',
+                    traits: ['温柔内敛', '审美力强', '默默支持', '敏感善良', '热爱自然'],
+                    magic: '植物魔法 · 翠绿生长'
+                }
+            };
+
+            // 15道题目（题干已修改）
+            const questions = [{
+                id: 1,
+                type: 'EI_SN',
+                question: '📖 你发现了一本新的魔法古籍，里面记载了失传的咒语。你更想？',
+                options: [
+                    { letter: 'A', text: '立刻和朋友们分享，一起研究实践！', scores: { E: 1, S: 1 } },
+                    { letter: 'B', text: '独自安静地深入钻研，思考背后的原理。', scores: { I: 1, N: 1 } },
+                    { letter: 'C', text: '召集大家开个讨论会，碰撞新想法。', scores: { E: 1, N: 1 } },
+                    { letter: 'D', text: '按照古籍步骤一步步验证，掌握实际效果。', scores: { I: 1, S: 1 } },
+                ],
+            }, {
+                id: 2,
+                type: 'TF_JP',
+                question: '🔍 你最好的朋友被怀疑偷了魔法石，但你知道他是无辜的。你会？',
+                options: [
+                    { letter: 'A', text: '用逻辑分析找出真凶，公开为他澄清。', scores: { T: 1, J: 1 } },
+                    { letter: 'B', text: '先安慰朋友，相信事情总会有转机。', scores: { F: 1, P: 1 } },
+                    { letter: 'C', text: '私下灵活调查，根据线索随机应变。', scores: { T: 1, P: 1 } },
+                    { letter: 'D', text: '号召大家一起支持他，强调信任与友谊。', scores: { F: 1, J: 1 } },
+                ],
+            }, {
+                id: 3,
+                type: 'EI_SN',
+                question: '🏆 萌学园魔法大赛即将举行，你更倾向于？',
+                options: [
+                    { letter: 'A', text: '积极报名，享受比赛的热闹与刺激！', scores: { E: 1, S: 1 } },
+                    { letter: 'B', text: '构思一套独特的魔法战术，一鸣惊人。', scores: { I: 1, N: 1 } },
+                    { letter: 'C', text: '组队合作，在互动中激发创意火花。', scores: { E: 1, N: 1 } },
+                    { letter: 'D', text: '扎实训练基本功，按计划稳定发挥。', scores: { I: 1, S: 1 } },
+                ],
+            }, {
+                id: 4,
+                type: 'TF_JP',
+                question: '💔 团队任务失败了，大家都很沮丧。你的态度是？',
+                options: [
+                    { letter: 'A', text: '指出问题所在，制定详细的改进方案。', scores: { T: 1, J: 1 } },
+                    { letter: 'B', text: '安抚大家的情绪，保持开放的心态。', scores: { F: 1, P: 1 } },
+                    { letter: 'C', text: '分析各种可能性，灵活调整后续策略。', scores: { T: 1, P: 1 } },
+                    { letter: 'D', text: '强调团结，共同承担责任并互相鼓励。', scores: { F: 1, J: 1 } },
+                ],
+            }, {
+                id: 5,
+                type: 'EI_SN',
+                question: '📋 帕主任突然宣布新校规，要求所有学生参加早操。你的想法？',
+                options: [
+                    { letter: 'A', text: '挺好，能和大家一起活动筋骨，挺热闹。', scores: { E: 1, S: 1 } },
+                    { letter: 'B', text: '早操背后是否有什么深层目的或魔法阵？', scores: { I: 1, N: 1 } },
+                    { letter: 'C', text: '可以借此机会组织些有趣的魔法晨练活动！', scores: { E: 1, N: 1 } },
+                    { letter: 'D', text: '遵守就是了，按规定执行，保持秩序。', scores: { I: 1, S: 1 } },
+                ],
+            }, {
+                id: 6,
+                type: 'TF_JP',
+                question: '🐍 暗黑大帝派使者前来谈判，声称愿意停战。你倾向于？',
+                options: [
+                    { letter: 'A', text: '坚持原则，不轻易妥协，保持警惕。', scores: { T: 1, J: 1 } },
+                    { letter: 'B', text: '看看对方有什么诉求，随机应变，以和为贵。', scores: { F: 1, P: 1 } },
+                    { letter: 'C', text: '分析对方真实意图，见招拆招，灵活应对。', scores: { T: 1, P: 1 } },
+                    { letter: 'D', text: '为了减少伤亡，尝试建立信任，但做好防备。', scores: { F: 1, J: 1 } },
+                ],
+            }, {
+                id: 7,
+                type: 'EI_SN',
+                question: '🕵️ 飘啊飘向你透露了一些暗黑势力的秘密情报。你会？',
+                options: [
+                    { letter: 'A', text: '立刻告诉伙伴们，一起商量对策。', scores: { E: 1, S: 1 } },
+                    { letter: 'B', text: '独自琢磨情报背后的深层含义和规律。', scores: { I: 1, N: 1 } },
+                    { letter: 'C', text: '组织一个小队，制定详细的反击计划。', scores: { E: 1, N: 1 } },
+                    { letter: 'D', text: '把情报整理归档，需要时再按步骤使用。', scores: { I: 1, S: 1 } },
+                ],
+            }, {
+                id: 8,
+                type: 'TF_JP',
+                question: '🧪 魔法实战考试中，你遇到一个从未见过的魔法阵。你会？',
+                options: [
+                    { letter: 'A', text: '严格按照已知的破解步骤操作，确保不失误。', scores: { T: 1, J: 1 } },
+                    { letter: 'B', text: '凭感觉尝试，说不定能触发意想不到的效果。', scores: { F: 1, P: 1 } },
+                    { letter: 'C', text: '分析魔法阵原理，尝试多种方法直到成功。', scores: { T: 1, P: 1 } },
+                    { letter: 'D', text: '先观察别人怎么解，避免出错，再小心行动。', scores: { F: 1, J: 1 } },
+                ],
+            }, {
+                id: 9,
+                type: 'EI_SN',
+                question: '🎉 小芙蝶邀请你帮忙筹备蜜诺娃典礼，你更愿意？',
+                options: [
+                    { letter: 'A', text: '帮忙布置场地，让环境美轮美奂！', scores: { E: 1, S: 1 } },
+                    { letter: 'B', text: '构思典礼的创意环节，给大家惊喜。', scores: { I: 1, N: 1 } },
+                    { letter: 'C', text: '负责联络协调，让各方人员完美配合。', scores: { E: 1, N: 1 } },
+                    { letter: 'D', text: '确认物资清单和流程，确保万无一失。', scores: { I: 1, S: 1 } },
+                ],
+            }, {
+                id: 10,
+                type: 'TF_JP',
+                question: '⚔️ 如果你是队长率队对抗暗黑势力，你会？',
+                options: [
+                    { letter: 'A', text: '制定严密作战计划，严格执行，以效率为先。', scores: { T: 1, J: 1 } },
+                    { letter: 'B', text: '鼓舞士气，根据战场变化灵活调整战术。', scores: { F: 1, P: 1 } },
+                    { letter: 'C', text: '分析局势，随时改变策略，出奇制胜。', scores: { T: 1, P: 1 } },
+                    { letter: 'D', text: '保护每一位队员，不落下任何人，共同进退。', scores: { F: 1, J: 1 } },
+                ],
+            }, {
+                id: 11,
+                type: 'EI_SN',
+                question: '🔧 维多利亚老师的魔法器具修理课，你的态度是？',
+                options: [
+                    { letter: 'A', text: '积极动手，拿起坏掉的魔法棒就开始修理。', scores: { E: 1, S: 1 } },
+                    { letter: 'B', text: '先研究器具的魔法原理，理解构造再说。', scores: { I: 1, N: 1 } },
+                    { letter: 'C', text: '和同学一起讨论修理方法，集思广益。', scores: { E: 1, N: 1 } },
+                    { letter: 'D', text: '按照说明书或老师示范，一步一步操作。', scores: { I: 1, S: 1 } },
+                ],
+            }, {
+                id: 12,
+                type: 'TF_JP',
+                question: '🌿 蓝宝心爱的魔法植物枯萎了，他非常难过。你会？',
+                options: [
+                    { letter: 'A', text: '查找植物图鉴，对症下药，用科学方法救活它。', scores: { T: 1, J: 1 } },
+                    { letter: 'B', text: '安慰蓝宝，陪他一起想办法，说不定还有希望。', scores: { F: 1, P: 1 } },
+                    { letter: 'C', text: '尝试不同的魔法肥料和光照，实验各种可能。', scores: { T: 1, P: 1 } },
+                    { letter: 'D', text: '告诉大家一起来帮忙照顾，人多力量大。', scores: { F: 1, J: 1 } },
+                ],
+            }, {
+                id: 13,
+                type: 'EI_SN',
+                question: '🏫 桂恭仔转学到萌学园，看起来有些特别。你想？',
+                options: [
+                    { letter: 'A', text: '主动去交朋友，带他熟悉校园环境。', scores: { E: 1, S: 1 } },
+                    { letter: 'B', text: '观察他有什么特别之处，或许有隐藏能力。', scores: { I: 1, N: 1 } },
+                    { letter: 'C', text: '邀请他加入你的魔法研究小组，一起探索。', scores: { E: 1, N: 1 } },
+                    { letter: 'D', text: '默默关注，在他需要帮助时再伸出援手。', scores: { I: 1, S: 1 } },
+                ],
+            }, {
+                id: 14,
+                type: 'TF_JP',
+                question: '💉 大甜甜护理长要求所有学生进行健康检查。你的反应？',
+                options: [
+                    { letter: 'A', text: '按时去，配合检查流程，保持效率。', scores: { T: 1, J: 1 } },
+                    { letter: 'B', text: '觉得有点麻烦，能拖就拖，最后再去。', scores: { F: 1, P: 1 } },
+                    { letter: 'C', text: '问问她检查的原理和必要性，了解清楚再决定。', scores: { T: 1, P: 1 } },
+                    { letter: 'D', text: '关心同学的健康，提醒并陪伴大家一起去。', scores: { F: 1, J: 1 } },
+                ],
+            }, {
+                id: 15,
+                type: 'EI_SN',
+                question: '🪄 萌学园里突然出现了神秘的魔法符号，你认为？',
+                options: [
+                    { letter: 'A', text: '可能是恶作剧，四处问问看有没有人知道。', scores: { E: 1, S: 1 } },
+                    { letter: 'B', text: '可能隐藏着古老魔法的秘密，值得深入探索。', scores: { I: 1, N: 1 } },
+                    { letter: 'C', text: '组织一支探索小队，一起寻找符号的来源。', scores: { E: 1, N: 1 } },
+                    { letter: 'D', text: '先记录下来，查阅图书馆文献再下结论。', scores: { I: 1, S: 1 } },
+                ],
+            }];
+
+            let currentIndex = 0;
+            let scores = { E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 };
+            // 记录每题选择的选项索引（-1表示未选）
+            let userAnswers = new Array(questions.length).fill(-1);
+
+            const mainContainer = document.getElementById('mainContainer');
+
+            function renderHome() {
+                mainContainer.innerHTML = `
+                <div class="card" style="animation: fadeInUp 0.6s ease;">
+                    <div class="hero-icon">
+                        <span class="inner-star">✦</span>
+                    </div>
+                    <h1 class="title-main">萌学园 · 魔法人格测试</h1>
+                    <p class="subtitle">—— 16型MBTI × 萌学园全角色 ——</p>
+                    <div class="divider-ornament">✧ ✦ ✧</div>
+                    <p class="intro-text">
+                        萌学园的世界里，每一位骑士与导师都拥有独特的灵魂。<br>
+                        炎之星的炽热、月之星的沉静、智之星的灵动、奈亚公主的决绝……<br>
+                        <strong>你的魔法人格，究竟对应哪一位萌学园人物？</strong><br>
+                        通过 <span style="color:#f0d078;">15道</span> 精心设计的剧情题目，<br>
+                        揭开十六种魔法人格的真相吧！
+                    </p>
+                    <div style="text-align:center;">
+                        <button class="btn btn-primary" onclick="startTest()">✦ 开启魔法测试 ✦</button>
+                    </div>
+                    <p style="text-align:center;margin-top:14px;font-size:0.75em;color:#7a6a90;">共15题 · 预计4分钟 · 探索你的魔法人格</p>
+                </div>`;
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            function renderQuestion() {
+                if (currentIndex >= questions.length) {
+                    showResult();
+                    return;
+                }
+                const q = questions[currentIndex];
+                const progress = (currentIndex / questions.length) * 100;
+                const prevAnswer = userAnswers[currentIndex]; // 之前的选择
+
+                mainContainer.innerHTML = `
+                <div class="card" style="animation: fadeInUp 0.45s ease;">
+                    ${currentIndex > 0 ? `
+                    <button class="back-btn" onclick="goBack()">
+                        ← 返回上一题
+                    </button>` : ''}
+                    <div class="progress-bar-wrap">
+                        <div class="progress-bar-fill" style="width:${progress}%;"></div>
+                    </div>
+                    <div class="question-counter">第 ${currentIndex + 1} 题 / 共 ${questions.length} 题</div>
+                    <div class="question-text">${q.question}</div>
+                    <ul class="options-list">
+                        ${q.options.map((opt, idx) => `
+                            <li class="option-item${prevAnswer === idx ? ' selected' : ''}" onclick="selectAnswer(${idx})" style="animation: fadeInUp 0.4s ease; animation-delay:${idx * 0.07}s;">
+                                <span class="option-letter">${opt.letter}</span>
+                                <span class="option-text">${opt.text}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                </div>`;
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            function selectAnswer(optIdx) {
+                const q = questions[currentIndex];
+                const prevAnswer = userAnswers[currentIndex];
+
+                // 如果该题之前已经选过，先减去旧的分数
+                if (prevAnswer !== -1) {
+                    const prevScores = q.options[prevAnswer].scores;
+                    for (const [key, val] of Object.entries(prevScores)) {
+                        scores[key] = (scores[key] || 0) - val;
+                    }
+                }
+
+                // 加上新选择的分数
+                const newScores = q.options[optIdx].scores;
+                for (const [key, val] of Object.entries(newScores)) {
+                    scores[key] = (scores[key] || 0) + val;
+                }
+
+                // 更新记录
+                userAnswers[currentIndex] = optIdx;
+
+                // 视觉反馈：高亮选中项
+                const items = document.querySelectorAll('.option-item');
+                items.forEach((item, i) => {
+                    if (i === optIdx) {
+                        item.classList.add('selected');
+                    } else {
+                        item.classList.remove('selected');
+                    }
+                });
+
+                // 延迟跳转下一题
+                setTimeout(() => {
+                    currentIndex++;
+                    renderQuestion();
+                }, 400);
+            }
+
+            function goBack() {
+                if (currentIndex > 0) {
+                    currentIndex--;
+                    renderQuestion();
+                }
+            }
+
+            function showResult() {
+                const mbti =
+                    (scores.E >= scores.I ? 'E' : 'I') +
+                    (scores.S >= scores.N ? 'S' : 'N') +
+                    (scores.T >= scores.F ? 'T' : 'F') +
+                    (scores.J >= scores.P ? 'J' : 'P');
+
+                const char = characterMapping[mbti] || characterMapping['ENFP'];
+                const totalEI = scores.E + scores.I || 1;
+                const totalSN = scores.S + scores.N || 1;
+                const totalTF = scores.T + scores.F || 1;
+                const totalJP = scores.J + scores.P || 1;
+                const eiPct = Math.round((scores.E / totalEI) * 100);
+                const snPct = Math.round((scores.S / totalSN) * 100);
+                const tfPct = Math.round((scores.T / totalTF) * 100);
+                const jpPct = Math.round((scores.J / totalJP) * 100);
+
+                const dimensionBars = [
+                    { left: '外向 E', right: '内向 I', leftPct: eiPct, rightPct: 100 - eiPct,
+                    color: char.color },
+                    { left: '感觉 S', right: '直觉 N', leftPct: snPct, rightPct: 100 - snPct,
+                    color: char.color },
+                    { left: '思考 T', right: '情感 F', leftPct: tfPct, rightPct: 100 - tfPct,
+                    color: char.color },
+                    { left: '判断 J', right: '感知 P', leftPct: jpPct, rightPct: 100 - jpPct,
+                    color: char.color },
+                ];
+
+                mainContainer.innerHTML = `
+                <div class="card result-card" style="animation: fadeInUp 0.6s ease;">
+                    <div class="result-avatar" style="background: radial-gradient(circle at 40% 30%, ${char.color}cc, ${char.color}44, #1a1a2e); box-shadow: 0 0 40px ${char.color}88, 0 0 80px ${char.color}44;">
+                        <span style="font-size:64px;">${char.symbol}</span>
+                    </div>
+                    <div class="result-name" style="color:${char.color}; filter:drop-shadow(0 0 12px ${char.color}44);">${char.name}</div>
+                    <div class="result-title">${char.title}</div>
+                    <div class="result-mbti-badge" style="border-color:${char.color}; color:${char.color};">
+                        🧬 ${mbti} 人格
+                    </div>
+                    <div class="trait-tags">
+                        ${char.traits.map(t => `<span class="trait-tag">${t}</span>`).join('')}
+                    </div>
+                    <div style="font-size:0.85em;color:${char.color};margin:6px 0;">🔮 ${char.magic}</div>
+                    <div class="result-desc">${char.desc}</div>
+                    <div style="margin-top:22px;text-align:left;">
+                        <p style="text-align:center;font-family:var(--font-magic);letter-spacing:2px;color:var(--text-muted);font-size:0.85em;margin-bottom:12px;">📊 维度分析</p>
+                        ${dimensionBars.map(d => `
+                            <div style="margin-bottom:12px;">
+                                <div style="display:flex;justify-content:space-between;font-size:0.75em;color:#b8a9c8;margin-bottom:4px;">
+                                    <span>${d.left} (${scores[d.left.charAt(d.left.length-1)] || 0}分)</span>
+                                    <span>${d.right} (${scores[d.right.charAt(d.right.length-1)] || 0}分)</span>
+                                </div>
+                                <div style="display:flex;height:8px;border-radius:10px;overflow:hidden;background:rgba(255,255,255,0.06);">
+                                    <div style="width:${d.leftPct}%;background:linear-gradient(90deg,${d.color}aa,${d.color});border-radius:10px 0 0 10px;"></div>
+                                    <div style="width:${d.rightPct}%;background:rgba(255,255,255,0.15);border-radius:0 10px 10px 0;"></div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="btn-row" style="margin-top:28px;">
+                        <button class="btn btn-primary" onclick="restartTest()">🔄 重新测试</button>
+                        <button class="btn btn-secondary" onclick="shareResult('${char.name}', '${mbti}')">📋 复制结果</button>
+                    </div>
+                </div>`;
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            function restartTest() {
+                currentIndex = 0;
+                scores = { E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 };
+                userAnswers = new Array(questions.length).fill(-1);
+                renderHome();
+            }
+
+            function shareResult(name, mbti) {
+                const text =
+                    `🪄 我在【萌学园 · 魔法人格测试】中测出了【${name}（${mbti}）】！快来测测你的16型魔法人格对应哪位萌学园角色吧～`;
+                if (navigator.clipboard) {
+                    navigator.clipboard.writeText(text).then(() => {
+                        showToast('✅ 结果已复制，分享给朋友吧！');
+                    }).catch(() => {
+                        showToast('📋 ' + text);
+                    });
+                } else {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    showToast('✅ 已复制到剪贴板');
+                }
+            }
+
+            function showToast(msg) {
+                let toast = document.getElementById('toastMsg');
+                if (!toast) {
+                    toast = document.createElement('div');
+                    toast.id = 'toastMsg';
+                    toast.style.cssText = `
+                        position:fixed;bottom:30px;left:50%;transform:translateX(-50%);
+                        background:rgba(30,15,50,0.95);color:#f0d078;padding:12px 28px;
+                        border-radius:30px;font-size:0.9em;z-index:999;letter-spacing:1px;
+                        border:1px solid rgba(240,200,120,0.5);
+                        box-shadow:0 8px 30px rgba(0,0,0,0.6);
+                        transition:all 0.4s ease;opacity:0;pointer-events:none;
+                        font-family:var(--font-body);
+                    `;
+                    document.body.appendChild(toast);
+                }
+                toast.textContent = msg;
+                toast.style.opacity = '1';
+                toast.style.bottom = '30px';
+                clearTimeout(toast._timeout);
+                toast._timeout = setTimeout(() => {
+                    toast.style.opacity = '0';
+                    toast.style.bottom = '16px';
+                }, 2200);
+            }
+
+            window.startTest = function() {
+                currentIndex = 0;
+                scores = { E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 };
+                userAnswers = new Array(questions.length).fill(-1);
+                renderQuestion();
+            };
+            window.selectAnswer = selectAnswer;
+            window.goBack = goBack;
+            window.restartTest = restartTest;
+            window.shareResult = shareResult;
+
+            const styleExtra = document.createElement('style');
+            styleExtra.textContent = `
+                @keyframes fadeInUp {
+                    from { opacity:0; transform:translateY(28px); }
+                    to { opacity:1; transform:translateY(0); }
+                }
+                .card { animation: fadeInUp 0.5s ease; }
+            `;
+            document.head.appendChild(styleExtra);
+
+            renderHome();
+            console.log('🪄 萌学园 · 魔法人格测试（16型完整版）已启动！');
+        })();
+    </script>
+</body>
+</html>
